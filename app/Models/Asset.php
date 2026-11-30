@@ -10,7 +10,7 @@ class Asset extends Model
     protected $fillable = ['code', 'name', 'category', 'warranty_end', 'warranty_notified_at',
         'service_interval_days', 'last_service_date', 'next_service_date'];
 
-//when warranty alert is needed, in that time this function is added
+//when warranty alert is needed, this function is added, qr code section;.......
     protected function casts(): array
     {
         return [
@@ -46,6 +46,7 @@ class Asset extends Model
 
     
     // porer service koto din baki 
+    //Upcoming Maintenance, Warranty Expiring (30 Days) section;.....
     public function serviceDaysLeft(): ?int
     {
         if (! $this->next_service_date) {
@@ -54,6 +55,8 @@ class Asset extends Model
 
         return (int) round(today()->diffInDays($this->next_service_date->copy()->startOfDay(), false));
     }
+
+
 
 // service sehsh hole,porer due date nije update hoi
     public function completeService(): void

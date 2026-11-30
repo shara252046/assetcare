@@ -149,12 +149,17 @@ tr:hover td { background: var(--table-hover); }
     @if ($errors->any())
         <div class="alert-warning">⚠️ {{ $errors->first() }}</div>
     @endif
+
+
+<!-- warranty alert show, asset and tecket section;....... -->
     @if ($expiring > 0)
         <div class="alert-warning">
             ⚠️ {{ $expiring }} টি Asset-এর Warranty আগামী ৩০ দিনের মধ্যে শেষ হবে। 
             <a href="{{ route('warranty.index') }}" style="text-decoration: underline; margin-left: auto; font-weight: 600;">Warranty দেখুন</a>
         </div>
     @endif
+
+
 
     <!-- Add Asset Panel -->
     <div class="panel no-print">
@@ -188,6 +193,8 @@ tr:hover td { background: var(--table-hover); }
             <button class="btn btn-outline no-print" onclick="window.print()" style="padding: 8px 16px; font-size: 13px;">🖨️ Print QR Codes</button>
         </div>
         <div class="asset-grid">
+
+        <!-- qr code -->
             @foreach ($assets as $a)
                 <div class="asset-card">
                     <img src="{{ route('assets.qr', $a->code) }}" alt="QR {{ $a->code }}" class="qr-img">
@@ -212,7 +219,7 @@ tr:hover td { background: var(--table-hover); }
         </div>
     </div>
 
-    <!-- Tickets Table -->
+    <!-- Tickets Table, Recent Tickets (QR Reported Issues)section;...... -->
     <div class="panel">
         <div class="panel-title">Recent Tickets (QR Reported Issues)</div>
         <div class="table-responsive">
@@ -230,6 +237,7 @@ tr:hover td { background: var(--table-hover); }
                     </tr>
                 </thead>
                 <tbody>
+                
                     @forelse ($tickets as $t)
                         <tr>
                             <td><b>{{ $t->ticket_no }}</b></td>
@@ -253,14 +261,17 @@ tr:hover td { background: var(--table-hover); }
                                 </form>
                             </td>
                             <td>
-                                <a href="{{ route('tickets.show', $t->id) }}" class="btn btn-outline" style="padding: 6px 12px; font-size: 12px;">Details →</a>
-                            </td>
+    <a href="{{ route('tickets.show', $t->id) }}" class="btn btn-outline" style="padding: 6px 12px; font-size: 12px;">Details →</a>
+</td>
                         </tr>
                     @empty
                         <tr>
                             <td colspan="8" style="text-align: center; color: var(--text-muted); padding: 30px;">🎫 এখনো কোনো Ticket নেই</td>
                         </tr>
                     @endforelse
+
+
+
                 </tbody>
             </table>
         </div>

@@ -320,6 +320,10 @@ progress.pb.g { --c: #10b981; }
         <!-- Asset Chart -->
         <div class="panel">
             <div class="panel-title"><span class="dot dot-blue"></span> Asset Overview</div>
+
+
+
+            <!-- asset action -->
             @php
                 $palette = ['AC' => '#3b82f6', 'Computer' => '#10b981', 'Printer' => '#f59e0b', 'Vehicle' => '#a855f7'];
                 $totalAssets = max($stats['total'], 1);
@@ -336,6 +340,9 @@ progress.pb.g { --c: #10b981; }
                     <text x="21" y="22" text-anchor="middle" style="font-size: 8px; font-weight: 700; fill: var(--text-main);">{{ $stats['total'] }}</text>
                     <text x="21" y="26.5" text-anchor="middle" style="font-size: 2.6px; fill: var(--text-muted);">Assets</text>
                 </svg>
+//
+
+
                 <div class="legend-list">
                     @forelse ($byCategory as $cat => $n)
                         <div class="legend-item">
@@ -349,9 +356,13 @@ progress.pb.g { --c: #10b981; }
             </div>
         </div>
 
+
+
         <!-- Ticket Chart -->
         <div class="panel">
             <div class="panel-title"><span class="dot dot-green"></span> Ticket Status</div>
+
+            <!-- Ticket Status (Progress Bars), Eita HTML er built-in <progress> tag use kore banano -->
             @php($totalTickets = max($ticketCounts->sum(), 1))
             @foreach (['Open' => 'r', 'In Progress' => 'y', 'Resolved' => 'g'] as $st => $cls)
                 @php($n = $ticketCounts->get($st, 0))
@@ -361,6 +372,9 @@ progress.pb.g { --c: #10b981; }
             <p style="margin-top:10px; color:var(--text-muted); font-size:13px;">Total Tickets Generated: <b>{{ $ticketCounts->sum() }}</b></p>
         </div>
     </div>
+
+//
+
 
     <!-- Tables -->
     <div class="grid-2">
@@ -373,6 +387,10 @@ progress.pb.g { --c: #10b981; }
                         <tr><th>Asset</th><th>Due Date</th><th>Status</th></tr>
                     </thead>
                     <tbody>
+
+
+
+                    //Upcoming Maintenance, Warranty Expiring (30 Days)
                         @forelse ($upcoming as $a)
                             @php($d = $a->serviceDaysLeft())
                             <tr>
@@ -426,6 +444,8 @@ progress.pb.g { --c: #10b981; }
                     <tr><th>ID</th><th>Asset</th><th>Issue</th><th>Priority</th><th>Status</th><th>Date</th></tr>
                 </thead>
                 <tbody>
+
+                <!-- recent ticket section;............ -->
                     @forelse ($recent as $t)
                         <tr>
                             <td><a href="{{ route('tickets.show', $t->id) }}" style="color:#3b82f6; font-weight: 600;">{{ $t->ticket_no }}</a></td>
@@ -453,7 +473,7 @@ progress.pb.g { --c: #10b981; }
 
 </div>
 
-<!-- 🌙 Theme Toggle Script -->
+<!--  Theme Toggle Script -->
 <script>
     const themeBtn = document.getElementById('theme-toggle');
     const htmlTag = document.documentElement;

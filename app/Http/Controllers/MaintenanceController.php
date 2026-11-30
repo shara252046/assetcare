@@ -33,7 +33,8 @@ class MaintenanceController extends Controller
         return back()->with('ok', "{$asset->code}- Schedule is Updated");
     }
 
-    // Daily Job-er kaj hat a chaliye dekhar jonno
+    // Daily Job-er kaj hat a chaliye dekhar jonno; 
+    //schedule maintenence dashboard theke dekhar jonno ai function use hoi
         public function run()
     {
         // Command call baad diye direct logic run korchi

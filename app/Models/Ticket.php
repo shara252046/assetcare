@@ -25,10 +25,22 @@ class Ticket extends Model
 
     //ai porjonto ticket system.
 
+
+    //recent ticket section;................
     public function asset(): BelongsTo
     {
         return $this->belongsTo(Asset::class);
     }
+
+
+//service history;...........
+    public function technician(): BelongsTo
+    {
+        return $this->belongsTo(Technician::class);
+    }
+
+
+
 
 //Maintenance Schedule + Auto Ticket
 // ticket make kore, T-101,T102...number boshai

@@ -16,7 +16,7 @@ class DashboardController extends Controller
         $expiring = fn () => Asset::whereDate('warranty_end', '>=', $today)
             ->whereDate('warranty_end', '<=', $in30);
 
-        // ৪টি Summary Card-এর সংখ্যা
+        // ৪টি Summary Card-এর সংখ্যা (data fatching (Asset::count() ba Ticket::count() from model))
         $stats = [
             'total' => Asset::count(),
             'open' => Ticket::where('status', '!=', 'Resolved')->count(),
@@ -25,12 +25,22 @@ class DashboardController extends Controller
             'warranty' => $expiring()->count(),
         ];
 
+
         return view('dashboard', [
             'stats' => $stats,
+
+
+            // Upcoming Maintenance
             'upcoming' => Asset::whereNotNull('next_service_date')
                 ->orderBy('next_service_date')->limit(5)->get(),
+            // Warranty Expiring (30 Days)
             'expiring' => $expiring()->orderBy('warranty_end')->limit(5)->get(),
+
+
+            //recent ticket
             'recent' => Ticket::with('asset')->latest()->limit(5)->get(),
+
+            //data processing(asset overview, ticket status)
             'byCategory' => Asset::selectRaw('category, count(*) as n')
                 ->groupBy('category')->orderBy('category')->pluck('n', 'category'),
             'ticketCounts' => Ticket::selectRaw('status, count(*) as n')

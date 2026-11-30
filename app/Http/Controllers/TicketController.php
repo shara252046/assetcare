@@ -12,16 +12,24 @@ class TicketController extends Controller
 
 //ticket system er jonno aigula function use kore hoyeche.
     public function show(Ticket $ticket)
-    {
-        return view('ticket', [
-            'ticket' => $ticket->load(['asset', 'technician']),
-            'technicians' => Technician::orderBy('name')->get(),
-        ]);
+{
+    // Manual load , recent ticket(action details)section;........
+    $ticket->load('asset');
+    if ($ticket->technician_id) {
+        $ticket->load('technician');
     }
 
+    return view('ticket', [
+        'ticket' => $ticket,
+        'technicians' => Technician::orderBy('name')->get(),
+    ]);
+}
+
+
+// recent ticket from asset and ticket section;..........
     public function update(Request $request, Ticket $ticket)
     {
-        // 'sometimes': ফর্মে ঘরটি না থাকলে (যেমন তালিকার Status ড্রপডাউন) সেই ঘর অপরিবর্তিত থাকে
+
         $data = $request->validate([
             'status' => 'required|in:Open,In Progress,Resolved',
             'technician_id' => 'sometimes|nullable|exists:technicians,id',
@@ -42,7 +50,7 @@ class TicketController extends Controller
         }
 
         $ticket->save();
-// ai porjonto ticket system er kaj
+        // ai porjonto ticket system er kaj
         
 
         // Maintenance Ticket shesh hole Asset-er porer Due Date nije update hoi

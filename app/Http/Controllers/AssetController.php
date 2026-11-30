@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Asset;
 use App\Models\Ticket;
-use BaconQrCode\Renderer\Image\SvgImageBackEnd;
+use BaconQrCode\Renderer\Image\SvgImageBackEnd; //BaconQrCode library use kore qr code generate;
 use BaconQrCode\Renderer\ImageRenderer;
 use BaconQrCode\Renderer\RendererStyle\RendererStyle;
 use BaconQrCode\Writer;
@@ -12,35 +12,48 @@ use Illuminate\Http\Request;
 
 class AssetController extends Controller
 {
+
+
+//Warning Alert Logic,  asset and ticket secton;.......
     public function index()
     {
-        $expiring = Asset::whereBetween('warranty_end', [
+        $expiring = Asset::whereBetween('warranty_end', [  //expiring, view te pathai
             today()->toDateString(),
             today()->addDays(30)->toDateString(),
         ])->count();
-
+        //data fatch for Warning Alert Logic and Recent Tickets
         return view('admin', [
+
+
+        //data fatching for qr code
             'assets' => Asset::orderBy('code')->get(),
+
+
             'tickets' => Ticket::with('asset')->latest()->get(),
             'expiring' => $expiring,
         ]);
     }
 
+
+
+//add new asset logic, from asset and ticket section;..........
     public function store(Request $request)
     {
+        //Form ta route('assets.store') e POST request pathay
         $data = $request->validate([
             'name' => 'required|string|max:60',
             'category' => 'required|in:AC,Computer,Printer,Vehicle',
             'warranty_end' => 'nullable|date',
         ]);
 
+        //Auto Code Generation- check kore j AC-01 ache kina, thakle AC-02 banay
         $prefix = ['AC' => 'AC', 'Computer' => 'PC', 'Printer' => 'PR', 'Vehicle' => 'VH'][$data['category']];
         $n = 1;
         do {
             $code = $prefix . '-' . str_pad((string) $n, 2, '0', STR_PAD_LEFT);
             $n++;
         } while (Asset::where('code', $code)->exists());
-
+        //Database Save
         Asset::create([
             'code' => $code, 
             'name' => $data['name'], 
@@ -51,7 +64,9 @@ class AssetController extends Controller
         return back()->with('ok', "Asset $code is added");
     }
 
-    // 🚨 FIX 1: Dead code removed from qr()
+
+
+    //QR Code Generation
     public function qr(Request $request, Asset $asset)
     {
         $base = rtrim(config('assetcare.base_url') ?: $request->getSchemeAndHttpHost(), '/');
@@ -63,7 +78,10 @@ class AssetController extends Controller
         return response($svg, 200, ['Content-Type' => 'image/svg+xml']);
     }
 
-    // 🚨 FIX 2: New update() method added
+
+
+
+    // New update() method added
     public function update(Request $request, Asset $asset)
     {
         $data = $request->validate([
@@ -71,7 +89,7 @@ class AssetController extends Controller
             'warranty_end' => 'nullable|date',
         ]);
 
-        // Warranty তারিখ বদলালে Email Alert আবার পাঠানোর যোগ্য হবে
+        // Warranty date jodi change hoi, Email Alert abr pathabe
         if (array_key_exists('warranty_end', $data) && $data['warranty_end'] != $asset->warranty_end?->format('Y-m-d')) {
             $asset->warranty_notified_at = null;
         }
@@ -84,7 +102,7 @@ class AssetController extends Controller
     public function destroy(Asset $asset)
     {
         $code = $asset->code;
-        $asset->delete(); // এই Asset-এর সব Ticket-ও মুছে যায় (cascadeOnDelete)
+        $asset->delete(); 
  
         return back()->with('ok', "Asset $code মুছে ফেলা হয়েছে।");
     }
