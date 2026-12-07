@@ -163,8 +163,8 @@ tr:hover td { background: var(--table-hover); }
                 @php($sd = $asset->serviceDaysLeft())
                 @if ($sd !== null)
                     @if ($sd < 0)<span class="badge bg-red">Overdue</span>
-                    @elseif ($sd <= 7)<span class="badge bg-yellow">{{ $sd }} দিনে Due</span>
-                    @else<span class="badge bg-green">{{ $sd }} দিন পরে</span>@endif
+                    @elseif ($sd <= 7)<span class="badge bg-yellow">{{ $sd }} Due in</span>
+                    @else<span class="badge bg-green">{{ $sd }} Days Later</span>@endif
                 @endif
             </div>
         </div>
@@ -185,14 +185,14 @@ tr:hover td { background: var(--table-hover); }
                     @if ($asset->warranty_end)
                         @php($wd = $asset->daysLeft())
                         @if ($wd < 0)<span class="badge bg-red" style="margin-left:8px;">Expired</span>
-                        @elseif ($wd <= 30)<span class="badge bg-yellow" style="margin-left:8px;">{{ $wd }} দিন বাকি</span>
+                        @elseif ($wd <= 30)<span class="badge bg-yellow" style="margin-left:8px;">{{ $wd }} Days Left</span>
                         @else<span class="badge bg-green" style="margin-left:8px;">OK</span>@endif
                     @endif
                 </div>
             </div>
             <div class="info-item">
                 <div class="info-label">Service Interval</div>
-                <div class="info-value">{{ $asset->service_interval_days ? $asset->service_interval_days . ' দিন' : '—' }}</div>
+                <div class="info-value">{{ $asset->service_interval_days ? $asset->service_interval_days . ' Days' : '—' }}</div>
             </div>
         </div>
     </div>

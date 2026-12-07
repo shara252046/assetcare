@@ -110,7 +110,7 @@ tr:hover td { background: var(--table-hover); }
     <!-- Warranty Tracker Table -->
     <div class="panel">
         <div class="panel-title">🛡️ Warranty Tracker</div>
-        <p class="panel-desc">৩০ দিনের মধ্যে শেষ হবে এমন Asset "Expiring soon" দেখায়। প্রতিদিন সকাল ৮টায় Email Alert যায়।</p>
+        <p class="panel-desc">Assets expiring within 30 days are shown as "Expiring soon". An Email Alert is sent every day at 8 AM.</p>
         
         <div class="table-responsive">
             <table>
@@ -130,7 +130,7 @@ tr:hover td { background: var(--table-hover); }
                             <td><b>{{ $a->code }}</b></td>
                             <td><a href="{{ route('assets.history', $a->code) }}" class="asset-link">{{ $a->name }}</a></td>
                             <td>{{ $a->warranty_end->format('d M Y') }}</td>
-                            <td>{{ $d < 0 ? '—' : $d . ' দিন' }}</td>
+                            <td>{{ $d < 0 ? '—' : $d . ' Days' }}</td>
                             <td>
                                 @if ($d < 0)
                                     <span class="badge bg-red">Expired</span>
@@ -143,7 +143,7 @@ tr:hover td { background: var(--table-hover); }
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 30px;">Warranty তারিখ দেওয়া কোনো Asset নেই</td>
+                            <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 30px;">No Assets with a Warranty date</td>
                         </tr>
                     @endforelse
                 </tbody>

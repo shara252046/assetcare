@@ -24,14 +24,14 @@ button{margin-top:16px;width:100%;padding:11px;border:0;border-radius:8px;backgr
 {{--for photo upload--}}
 <form method="POST" action="{{ route('report.store', $asset->code) }}" enctype="multipart/form-data">
 @csrf
-<label>আপনার নাম (ঐচ্ছিক)<input name="reporter" maxlength="60" value="{{ old('reporter') }}"></label>
-<label>সমস্যা কী?<textarea name="issue" rows="4" maxlength="300" required>{{ old('issue') }}</textarea></label>
+<label>Your name (Optional)<input name="reporter" maxlength="60" value="{{ old('reporter') }}"></label>
+<label>What is the issue?<textarea name="issue" rows="4" maxlength="300" required>{{ old('issue') }}</textarea></label>
 <label>Priority
 <select name="priority">
 @foreach (['Low','Medium','High'] as $p)<option @selected(old('priority', 'Medium') === $p)>{{ $p }}</option>@endforeach
 </select></label>
 {{-- 🚨 Add this line --}}
-<label>ছবি (ঐচ্ছিক)<input type="file" name="photo" accept="image/*"></label>
+<label>Photo (Optional)<input type="file" name="photo" accept="image/*"></label>
 <button>Submit issue</button>
 </form>
 </div></body></html>

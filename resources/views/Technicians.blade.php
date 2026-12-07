@@ -128,7 +128,11 @@ tr:hover td { background: var(--table-hover); }
 
     <!-- Add Technician Panel -->
     <div class="panel">
-        <div class="panel-title">👷 Add New Technician</div>
+        <div class="panel-title">
+            👷 Add New Technician
+            <!-- 🚨 Notun: Technician Login Page e jabar Link -->
+            <a href="{{ route('tech.login') }}" target="_blank" class="btn btn-outline" style="padding: 8px 16px; font-size: 13px;">🔑 Tech Login Page</a>
+        </div>
         <form method="POST" action="{{ route('technicians.store') }}" class="form-row">
             @csrf
             <div class="form-group" style="flex: 2;">
@@ -138,7 +142,11 @@ tr:hover td { background: var(--table-hover); }
                 <input name="phone" placeholder="Phone Number (Optional)" maxlength="30" value="{{ old('phone') }}">
             </div>
             <div class="form-group" style="flex: 2;">
-                <input type="email" name="email" placeholder="Email Address (Optional)" maxlength="100" value="{{ old('email') }}">
+                <input type="email" name="email" placeholder="Login Email" maxlength="100" value="{{ old('email') }}">
+            </div>
+            <!-- 🚨 Notun: Password Field -->
+            <div class="form-group" style="flex: 1.5;">
+                <input type="password" name="password" placeholder="Login Password (Min 6)" minlength="6" value="{{ old('password') }}">
             </div>
             <button class="btn btn-primary" style="height: 44px;">➕ Add Technician</button>
         </form>
@@ -153,7 +161,7 @@ tr:hover td { background: var(--table-hover); }
                     <tr>
                         <th>Name</th>
                         <th>Phone</th>
-                        <th>Email</th>
+                        <th>Login Credentials (Email & Password)</th>
                         <th>Active Tickets</th>
                         <th style="text-align: right;">Action</th>
                     </tr>
@@ -163,14 +171,23 @@ tr:hover td { background: var(--table-hover); }
                         <tr>
                             <td><b>{{ $t->name }}</b></td>
                             <td>{{ $t->phone ?? '—' }}</td>
-                            <td>{{ $t->email ?? '—' }}</td>
+                            <td>
+                                <!-- 🚨 Notun: Login Email ar Password update korar form -->
+                                <form method="POST" action="{{ route('technicians.credentials', $t->id) }}" class="form-row" style="gap: 5px; flex-wrap: nowrap;">
+                                    @csrf
+                                    @method('PATCH')
+                                    <input type="email" name="email" placeholder="Email" maxlength="100" required value="{{ $t->email }}" style="padding: 6px 10px; font-size: 13px; width: 160px;">
+                                    <input type="password" name="password" placeholder="{{ $t->password ? 'New Password' : 'Set Password' }}" minlength="6" required style="padding: 6px 10px; font-size: 13px; width: 140px;">
+                                    <button class="btn btn-primary" style="padding: 6px 12px; font-size: 12px;">Save</button>
+                                </form>
+                            </td>
                             <td>
                                 <span style="background: rgba(59, 130, 246, 0.15); color: #3b82f6; padding: 4px 10px; border-radius: 20px; font-weight: 600; font-size: 13px;">
                                     {{ $t->open_count }}
                                 </span>
                             </td>
                             <td style="text-align: right;">
-                                <form method="POST" action="{{ route('technicians.destroy', $t->id) }}" onsubmit="return confirm('{{ $t->name }}-কে মুছে ফেলবেন? তার Ticket-গুলো Unassigned হয়ে যাবে।')" style="display: inline-block;">
+                                <form method="POST" action="{{ route('technicians.destroy', $t->id) }}" onsubmit="return confirm('{{ $t->name }}-? Their Tickets will become Unassigned.')" style="display: inline-block;">
                                     @csrf @method('DELETE')
                                     <button class="btn btn-danger" style="padding: 8px 16px; font-size: 13px;">Delete</button>
                                 </form>
@@ -178,7 +195,7 @@ tr:hover td { background: var(--table-hover); }
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 30px;">👷 এখনো কোনো Technician নেই</td>
+                            <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 30px;">👷 No Technician yet</td>
                         </tr>
                     @endforelse
                 </tbody>

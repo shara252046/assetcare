@@ -12,11 +12,11 @@ class DashboardController extends Controller
         $today = today()->toDateString();
         $in30 = today()->addDays(30)->toDateString();
 
-        // ৩০ দিনের মধ্যে Warranty শেষ হবে এমন Asset-এর Query (একাধিক জায়গায় লাগে)
+        // 30 day er moddhe Warranty shesh hobe amon Asset-er Query 
         $expiring = fn () => Asset::whereDate('warranty_end', '>=', $today)
             ->whereDate('warranty_end', '<=', $in30);
 
-        // ৪টি Summary Card-এর সংখ্যা (data fatching (Asset::count() ba Ticket::count() from model))
+        // 4 Summary Card number count (data fatching (Asset::count() ba Ticket::count() from model))
         $stats = [
             'total' => Asset::count(),
             'open' => Ticket::where('status', '!=', 'Resolved')->count(),

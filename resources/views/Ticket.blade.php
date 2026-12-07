@@ -147,7 +147,7 @@ textarea { resize: vertical; }
             </h1>
             <p>Ticket Details & Work Update</p>
         </div>
-        <a href="{{ route('admin.home') }}" class="btn btn-outline">← সব Ticket</a>
+        <a href="{{ route('admin.home') }}" class="btn btn-outline">← All Ticket</a>
     </div>
 
     <!-- Main Grid -->
@@ -184,7 +184,7 @@ textarea { resize: vertical; }
             <form method="POST" action="{{ route('tickets.update', $ticket->id) }}">
                 @csrf @method('PATCH')
                 
-                <label>Technician Assign করুন</label>
+                <label>Assign Technician</label>
                 <select name="technician_id">
                     <option value="">— Unassigned —</option>
                     @foreach ($technicians as $tech)
@@ -199,7 +199,7 @@ textarea { resize: vertical; }
                     @endforeach
                 </select>
 
-                <label>কাজের Note</label>
+                <label>Work Note</label>
                 <textarea name="technician_note" rows="4" maxlength="1000">{{ old('technician_note', $ticket->technician_note) }}</textarea>
 
                 <label>Cost</label>
@@ -211,7 +211,7 @@ textarea { resize: vertical; }
 
                 @if ($technicians->isEmpty())
                     <p style="margin-top: 10px; font-size: 13px; color: var(--text-muted);">
-                        কোনো Technician নেই। আগে <a href="{{ route('technicians.index') }}" style="color: #3b82f6;">Technicians পেজে</a> যোগ করুন।
+                         No Technicians available. Please add one on the <a href="{{ route('technicians.index') }}" style="color: #3b82f6;">Technicians Page</a> first
                     </p>
                 @endif
             </form>

@@ -58,6 +58,6 @@ class TicketController extends Controller
             $ticket->asset->completeService();
         }
 
-        return back()->with('ok', 'Status is Updated');
+        return back()->with('ok', 'Status has been Updated');
     }
 }

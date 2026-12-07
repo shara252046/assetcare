@@ -137,14 +137,14 @@ input:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(5
     <div class="panel">
         <div class="panel-title">🔧 Maintenance Schedule</div>
         <p class="panel-desc">
-            প্রতিটি Asset-এর Service Interval (যেমন AC = 90 দিন) ও পরের Due Date সেট করো। 
-            Due Date পার হলে প্রতিদিন সকাল ৭টায় সিস্টেম নিজে Ticket তৈরি করে। 
-            Ticket "Resolved" করলে পরের Due Date নিজে আপডেট হয়।
+           Set the Service Interval (e.g. AC = 90 days) and the next Due Date for each Asset.
+            When the Due Date passes, the system automatically creates a Ticket every day at 7 AM.
+            When a Ticket is marked "Resolved", the next Due Date is updated automatically.
         </p>
         
         <form method="POST" action="{{ route('maintenance.run') }}" style="margin-bottom: 25px;">
             @csrf
-            <button class="btn btn-primary">⚙️ এখনই Maintenance check চালান</button>
+            <button class="btn btn-primary">⚙️ Run Maintenance check Now</button>
         </form>
 
         <div class="table-responsive">
@@ -153,10 +153,10 @@ input:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(5
                     <tr>
                         <th>Code</th>
                         <th>Asset</th>
-                        <th>Interval (দিন)</th>
-                        <th>শেষ Service</th>
-                        <th>পরের Due</th>
-                        <th>অবস্থা</th>
+                        <th>Interval (Days)</th>
+                        <th>Last Service</th>
+                        <th>Next Due</th>
+                        <th>Status</th>
                         <th>Action</th>
                     </tr>
                 </thead>
@@ -179,13 +179,13 @@ input:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(5
                             </td>
                             <td>
                                 @if ($d === null)
-                                    <span style="color: var(--text-muted); font-size: 13px;">Schedule নেই</span>
+                                    <span style="color: var(--text-muted); font-size: 13px;">No Schedule</span>
                                 @elseif ($d < 0)
                                     <span class="badge bg-red">Overdue</span>
                                 @elseif ($d <= 7)
-                                    <span class="badge bg-yellow">{{ $d }} দিনে Due</span>
+                                    <span class="badge bg-yellow">{{ $d }} Due in</span>
                                 @else
-                                    <span class="badge bg-green">{{ $d }} দিন পরে</span>
+                                    <span class="badge bg-green">{{ $d }} Days Later</span>
                                 @endif
                             </td>
                             <td>

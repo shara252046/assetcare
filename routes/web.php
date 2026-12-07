@@ -9,8 +9,10 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\TechnicianController;
 use App\Http\Controllers\AssetHistoryController;
 use App\Http\Controllers\AuthController;
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\TechAuthController;
+use App\Http\Controllers\TechPortalController;
 
+use Illuminate\Support\Facades\Route;
 
 // 1. PUBLIC ROUTES (Login chara access kora jabe)
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
@@ -26,14 +28,25 @@ Route::post('/report/{code}', [PublicReportController::class, 'store'])
     ->where('code', '[A-Z]{2}-[0-9]{2,4}')->middleware('throttle:5,1')->name('report.store');
 
 
+//TECHNICIAN ROUTES (Technician Login er jonno)
+// Eita Public route er moto e kore dite hobe, karon Technician der session `admin` login theke alada
+Route::get('/tech/login', [TechAuthController::class, 'showLogin'])->name('tech.login');
+Route::post('/tech/login', [TechAuthController::class, 'login'])->name('tech.login.attempt');
+Route::post('/tech/logout', [TechAuthController::class, 'logout'])->name('tech.logout');
 
-// 2. PROTECTED ROUTES (Login korte hobe)
-Route::middleware('auth')->group(function () {
+Route::middleware(['web'])->prefix('tech')->name('tech.')->group(function () {
+    Route::get('/', [TechPortalController::class, 'index'])->name('tickets');
+    Route::get('/tickets/{ticket}', [TechPortalController::class, 'show'])->name('ticket');
+    Route::patch('/tickets/{ticket}', [TechPortalController::class, 'update'])->name('ticket.update');
+});
+
+
+    // 3. PROTECTED ROUTES (Admin Login korte hobe)
+    Route::middleware('auth')->group(function () {
     
     // Dashboard & Assets
     Route::get('/', [AssetController::class, 'index'])->name('admin.home');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-
 
     //add new asset, asset and tecket section;.......
     Route::post('/assets', [AssetController::class, 'store'])->name('assets.store');
@@ -62,5 +75,9 @@ Route::middleware('auth')->group(function () {
     // Technicians
     Route::get('/technicians', [TechnicianController::class, 'index'])->name('technicians.index');
     Route::post('/technicians', [TechnicianController::class, 'store'])->name('technicians.store'); //technician er name, email, phone store kore;
+    
+    // Technician er Login info set korar jonno ei route ta use kora hoi
+    Route::patch('/technicians/{technician}/credentials', [TechnicianController::class, 'credentials'])->name('technicians.credentials');
+    
     Route::delete('/technicians/{technician}', [TechnicianController::class, 'destroy'])->name('technicians.destroy');
 });

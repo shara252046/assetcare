@@ -154,7 +154,7 @@ tr:hover td { background: var(--table-hover); }
 <!-- warranty alert show, asset and tecket section;....... -->
     @if ($expiring > 0)
         <div class="alert-warning">
-            ⚠️ {{ $expiring }} টি Asset-এর Warranty আগামী ৩০ দিনের মধ্যে শেষ হবে। 
+            ⚠️ {{ $expiring }} Asset(s) have Warranty expiring within the next 30 days.
             <a href="{{ route('warranty.index') }}" style="text-decoration: underline; margin-left: auto; font-weight: 600;">Warranty দেখুন</a>
         </div>
     @endif
@@ -209,7 +209,7 @@ tr:hover td { background: var(--table-hover); }
                             <input type="date" name="warranty_end" value="{{ $a->warranty_end?->format('Y-m-d') }}">
                             <button class="btn btn-outline" style="padding: 8px; font-size: 13px;">Save Changes</button>
                         </form>
-                        <form method="POST" action="{{ route('assets.destroy', $a->code) }}" onsubmit="return confirm('{{ $a->code }} মুছে ফেলবেন? এর সব Ticket-ও মুছে যাবে।')">
+                        <form method="POST" action="{{ route('assets.destroy', $a->code) }}" onsubmit="return confirm('Delete {{ $a->code }}? All of its Tickets will also be deleted.')">
                             @csrf @method('DELETE')
                             <button class="btn btn-danger" style="width: 100%; padding: 8px; font-size: 13px;">Delete</button>
                         </form>

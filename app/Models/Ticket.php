@@ -27,14 +27,14 @@ class Ticket extends Model
 
 
     //recent ticket section;................
-    public function asset(): BelongsTo
+    public function asset(): BelongsTo 
     {
         return $this->belongsTo(Asset::class);
     }
 
 
-//service history;...........
-    public function technician(): BelongsTo
+//service history and warrenty asset;...........
+public function technician(): BelongsTo // BelongsTo means ticket er ekjon technician assign kora ache.
     {
         return $this->belongsTo(Technician::class);
     }

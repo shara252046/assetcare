@@ -23,14 +23,14 @@ class Asset extends Model
     }
 
 
-//  qr issue report korar time a aita kora hoise
-    public function tickets(): HasMany
+//  qr issue report korar time a aita kora hoise, warrenty asset ba service history section;...... 
+    public function tickets(): HasMany // hasMany means asset er onek gulo ticket thakte pare.
     {
         return $this->hasMany(Ticket::class);
     }
 
 
-    // Warranty shesh hote r koto din baki (shesh hoye gele wrinattok, date na thakle null)
+    
     public function daysLeft(): ?int
     {
         if (! $this->warranty_end) {
@@ -42,7 +42,7 @@ class Asset extends Model
 
 
 
-    // for Maintenance Schedule + Auto Ticket
+    //history er jonno serviceDaysLeft(), daysLeft():-"8 din pore" ba "Expired" hishab kore dekhano hoy.
 
     
     // porer service koto din baki 

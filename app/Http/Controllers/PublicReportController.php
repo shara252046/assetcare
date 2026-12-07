@@ -26,7 +26,7 @@ class PublicReportController extends Controller
             'reporter' => 'nullable|string|max:60',
             'issue' => 'required|string|min:3|max:300',
             'priority' => 'required|in:Low,Medium,High',
-            'photo' => 'nullable|image|max:2048', // 🚨 FIX 5: Photo validation
+            'photo' => 'nullable|image|max:2048', //Photo validation
         ]);
 
         $photoPath = $request->hasFile('photo')
@@ -40,9 +40,9 @@ class PublicReportController extends Controller
             'priority' => $data['priority'],
             'status' => 'Open',
             'source' => 'Issue Report',
-            'photo' => $photoPath, // 🚨 FIX 5: Save photo path
+            'photo' => $photoPath, //Save photo path
         ]);
 
-        return back()->with('ok', 'Thanks! Ticket ' . $ticket->ticket_no . ' তৈরি হয়েছে।');
+        return back()->with('ok', 'Thanks! Ticket ' . $ticket->ticket_no . 'has been created');
     }
 }

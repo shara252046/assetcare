@@ -96,7 +96,7 @@ class AssetController extends Controller
 
         $asset->update($data);
 
-        return back()->with('ok', "Asset {$asset->code} আপডেট হয়েছে।");
+        return back()->with('ok', "Asset {$asset->code} has been updated.");
     }
 
     public function destroy(Asset $asset)
@@ -104,6 +104,6 @@ class AssetController extends Controller
         $code = $asset->code;
         $asset->delete(); 
  
-        return back()->with('ok', "Asset $code মুছে ফেলা হয়েছে।");
+        return back()->with('ok', "Asset $code has been deleted");
     }
 }

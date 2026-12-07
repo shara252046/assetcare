@@ -15,7 +15,7 @@
             @vite(['resources/css/app.css', 'resources/js/app.js'])
         @else
             <style>
-                /* Fallback CSS (যদি Vite build করা না থাকে) */
+                /* Fallback CSS */
                 body { font-family: 'Instrument Sans', sans-serif; margin: 0; padding: 0; }
             </style>
         @endif

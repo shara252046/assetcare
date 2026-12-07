@@ -66,9 +66,9 @@ class MaintenanceController extends Controller
         }
 
         if ($created > 0) {
-            return back()->with('ok', "$created টি Maintenance Ticket তৈরি হয়েছে!");
+            return back()->with('ok', "$created Maintenance Ticket(s) created!");
         }
 
-        return back()->with('ok', 'কোনো নতুন Maintenance Ticket দরকার নেই।');
+        return back()->with('ok', 'no new Maintenance Ticket needed');
     }
 }
