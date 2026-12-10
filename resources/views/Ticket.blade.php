@@ -124,6 +124,7 @@ textarea { resize: vertical; }
         <a href="{{ route('maintenance.index') }}">Maintenance</a>
         <a href="{{ route('technicians.index') }}">Technicians</a>
         <button id="theme-toggle" class="theme-btn" title="Toggle Theme">🌙</button>
+         <form method="POST" action="{{ route('tech.logout') }}">@csrf<button class="btn btn-outline btn-sm" type="submit">Logout</button></form>
     </div>
 </nav>
 

@@ -103,7 +103,14 @@ tr:hover td { background: var(--table-hover); }
         <a href="{{ route('maintenance.index') }}">Maintenance</a>
         <a href="{{ route('technicians.index') }}">Technicians</a>
         <button id="theme-toggle" class="theme-btn" title="Toggle Theme">🌙</button>
-    </div>
+        <!-- Thik Code (Admin Er Jonno) -->
+<form method="POST" action="{{ route('logout') }}" style="margin: 0;">
+    @csrf
+    <button type="submit" style="background: #ef4444; color: white; border: none; padding: 8px 20px; border-radius: 30px; font-weight: 600; font-size: 14px; cursor: pointer; transition: 0.3s;" onmouseover="this.style.background='#dc2626'" onmouseout="this.style.background='#ef4444'">
+        Logout
+    </button>
+</form>
+</div>
 </nav>
 
 <div class="container">
