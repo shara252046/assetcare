@@ -400,7 +400,7 @@ progress.pb.g { --c: #10b981; }
 
 
 
-                    //Upcoming Maintenance, Warranty Expiring (30 Days)
+                    <!-- Upcoming Maintenance, Warranty Expiring (30 Days)-->
                         @forelse ($upcoming as $a)
                             @php($d = $a->serviceDaysLeft())
                             <tr>

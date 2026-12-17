@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Asset;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
+use App\Services\MaintenanceService;
 
 class MaintenanceController extends Controller
 {
@@ -30,45 +31,15 @@ class MaintenanceController extends Controller
 
         $asset->update($data);
 
-        return back()->with('ok', "{$asset->code}- Schedule is Updated");
+        return back()->with('ok', "{$asset->code} - Schedule is Updated");
     }
 
     // Daily Job-er kaj hat a chaliye dekhar jonno; 
     //schedule maintenence dashboard theke dekhar jonno ai function use hoi
-        public function run()
+    public function run(MaintenanceService $service)
     {
-        // Command call baad diye direct logic run korchi
-        $assets = \App\Models\Asset::whereNotNull('next_service_date')
-            ->whereDate('next_service_date', '<=', today()->toDateString())
-            ->get();
+        $created = $service->generateDueTickets();
 
-        $created = 0;
-
-        foreach ($assets as $asset) {
-            $exists = \App\Models\Ticket::where('asset_id', $asset->id)
-                ->where('source', 'Maintenance')
-                ->where('status', '!=', 'Resolved')
-                ->exists();
-
-            if ($exists) {
-                continue;
-            }
-
-            \App\Models\Ticket::createNumbered([
-                'asset_id' => $asset->id,
-                'issue' => 'Scheduled maintenance due (' . $asset->next_service_date->format('d M Y') . ')',
-                'reporter' => 'System',
-                'priority' => 'Medium',
-                'status' => 'Open',
-                'source' => 'Maintenance',
-            ]);
-            $created++;
-        }
-
-        if ($created > 0) {
-            return back()->with('ok', "$created Maintenance Ticket(s) created!");
-        }
-
-        return back()->with('ok', 'no new Maintenance Ticket needed');
+        return back()->with('ok', $created > 0 ? "$created Maintenance Ticket(s) created!" : 'No new Maintenance Ticket needed');
     }
 }

@@ -4,10 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Models\Asset;
 use App\Models\Ticket;
+use App\Services\BudgetService;
+use App\Services\InsightService;
 
 class DashboardController extends Controller
 {
-    public function index()
+    public function index(InsightService $insights, BudgetService $budget)
     {
         $today = today()->toDateString();
         $in30 = today()->addDays(30)->toDateString();
@@ -45,6 +47,9 @@ class DashboardController extends Controller
                 ->groupBy('category')->orderBy('category')->pluck('n', 'category'),
             'ticketCounts' => Ticket::selectRaw('status, count(*) as n')
                 ->groupBy('status')->pluck('n', 'status'),
+
+            'insights' => $insights->generate(),
+            'budget' => $budget->summary(),
         ]);
     }
 }

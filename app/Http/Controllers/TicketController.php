@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Ticket;
 use App\Models\Technician;
+use App\Models\Vendor;
 use Illuminate\Http\Request;
 
 class TicketController extends Controller
@@ -14,14 +15,12 @@ class TicketController extends Controller
     public function show(Ticket $ticket)
 {
     // Manual load , recent ticket(action details)section;........
-    $ticket->load('asset');
-    if ($ticket->technician_id) {
-        $ticket->load('technician');
-    }
+    $ticket->load(['asset', 'technician', 'vendor', 'checklist']);
 
     return view('ticket', [
         'ticket' => $ticket,
         'technicians' => Technician::orderBy('name')->get(),
+        'vendors' => Vendor::orderBy('name')->get(),
     ]);
 }
 
@@ -32,32 +31,35 @@ class TicketController extends Controller
 
         $data = $request->validate([
             'status' => 'required|in:Open,In Progress,Resolved',
+            'priority' => 'sometimes|in:' . implode(',', Ticket::PRIORITIES),
             'technician_id' => 'sometimes|nullable|exists:technicians,id',
+            'vendor_id' => 'sometimes|nullable|exists:vendors,id',
             'technician_note' => 'sometimes|nullable|string|max:1000',
             'cost' => 'sometimes|nullable|numeric|min:0|max:99999999',
+            'checklist' => 'sometimes|array',
+            'checklist.*' => 'integer',
         ]);
 
-        $wasResolved = $ticket->status === 'Resolved';
-
-        $ticket->fill($data);
-
-        $becameResolved = $ticket->status === 'Resolved' && ! $wasResolved;
-
-        if ($ticket->status === 'Resolved') {
-            $ticket->resolved_at = $ticket->resolved_at ?? now();
-        } else {
-            $ticket->resolved_at = null;
+        if ($request->boolean('checklist_submitted')) {
+            $ticket->applyChecklist($data['checklist'] ?? []);
         }
 
-        $ticket->save();
+        if ($data['status'] === 'Resolved' && ! $ticket->checklistComplete()) {
+            return back()->withErrors(['status' => 'Complete every checklist item before resolving this ticket.']);
+        }
+
+        unset($data['checklist']);
+        $ticket->completeUpdate($data);
         // ai porjonto ticket system er kaj
         
 
         // Maintenance Ticket shesh hole Asset-er porer Due Date nije update hoi
-        if ($becameResolved && $ticket->source === 'Maintenance' && $ticket->asset) {
-            $ticket->asset->completeService();
-        }
+        // NOTE: ei logic ekhon Ticket::completeUpdate() er bhitore already hoye jay,
+        // tai ekhane abar call korle completeService() duibar cholbe. Tai comment kore deya holo.
+        // if ($ticket->source === 'Maintenance' && $ticket->asset) {
+        //     $ticket->asset->completeService();
+        // }
 
-        return back()->with('ok', 'Status has been Updated');
+        return back()->with('ok', 'Ticket updated');
     }
 }

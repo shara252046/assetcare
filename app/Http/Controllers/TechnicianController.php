@@ -5,8 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Technician;
 use App\Models\Ticket;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash; // 🚨 Notun add kora hoyeche
-use Illuminate\Validation\Rule;      // 🚨 Notun add kora hoyeche
+use Illuminate\Support\Facades\Hash; 
+use Illuminate\Validation\Rule;      
 
 class TechnicianController extends Controller
 {
@@ -19,7 +19,7 @@ class TechnicianController extends Controller
         ]);
     }
 
-    // 🚨 CHANGE 1: Notun Technician add korar somoy email ar password add korte hobe
+    // Notun Technician add korar somoy email ar password add korte hobe
     public function store(Request $request)
     {
         $data = $request->validate([
@@ -32,12 +32,13 @@ class TechnicianController extends Controller
         // Password ta Hash kore save korte hobe
         $data['password'] = ! empty($data['password']) ? Hash::make($data['password']) : null;
 
-        Technician::create($data);
+        Technician::create($data);  //Database e notun row create kore.
+
 
         return back()->with('ok', 'Technician has been added');
     }
 
-    // 🚨 CHANGE 2: Notun method add kora holo jate Admin pore theke Technician er password change korte pare
+    //  Admin page theke Technician er password change korte pare
     public function credentials(Request $request, Technician $technician)
     {
         $data = $request->validate([
@@ -50,7 +51,7 @@ class TechnicianController extends Controller
             'password' => Hash::make($data['password']),
         ]);
 
-        return back()->with('ok', $technician->name . '-এর Login তথ্য সেট হয়েছে।');
+        return back()->with('ok', $technician->name . '-Login information has been updated');
     }
 
     public function destroy(Technician $technician)

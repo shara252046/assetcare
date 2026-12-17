@@ -2,8 +2,7 @@
 
 namespace App\Console\Commands;
 
-use App\Models\Asset;
-use App\Models\Ticket;
+use App\Services\MaintenanceService;
 use Illuminate\Console\Command;
 
 // When an Asset's "next Service Due" date arrives, the system automatically creates a Ticket.
@@ -16,37 +15,11 @@ class CheckMaintenance extends Command
 
     protected $description = 'Automatically creates a Maintenance Ticket when the Service Due Date has passed';
 
-    public function handle(): int
+    public function handle(MaintenanceService $service): int
     {
-        $assets = Asset::whereNotNull('next_service_date')
-            ->whereDate('next_service_date', '<=', today()->toDateString())
-            ->get();
+        $created = $service->generateDueTickets();
 
-        $created = 0;
-
-        foreach ($assets as $asset) {
-            // same Asset-er agee Maintenance Ticket open thakle new Ticket hobe na.
-            $exists = Ticket::where('asset_id', $asset->id)
-                ->where('source', 'Maintenance')
-                ->where('status', '!=', 'Resolved')
-                ->exists();
-
-            if ($exists) {
-                continue;
-            }
-
-            Ticket::createNumbered([
-                'asset_id' => $asset->id,
-                'issue' => 'Scheduled maintenance due (' . $asset->next_service_date->format('d M Y') . ')',
-                'reporter' => 'System',
-                'priority' => 'Medium',
-                'status' => 'Open',
-                'source' => 'Maintenance',
-            ]);
-            $created++;
-        }
-
-        $this->info($created > 0 ? "$created  Maintenance Ticket's created" : 'No New Maintenance Ticket Needed');
+        $this->info($created > 0 ? "$created Maintenance Ticket(s) created" : 'No New Maintenance Ticket Needed');
 
         return self::SUCCESS;
     }

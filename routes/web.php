@@ -11,6 +11,11 @@ use App\Http\Controllers\AssetHistoryController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\TechAuthController;
 use App\Http\Controllers\TechPortalController;
+use App\Http\Controllers\AssetDetailController;
+use App\Http\Controllers\VendorController;
+use App\Http\Controllers\BudgetController;
+use App\Http\Controllers\DowntimeController;
+use App\Http\Controllers\DepreciationController;
 
 use Illuminate\Support\Facades\Route;
 
@@ -81,4 +86,27 @@ Route::middleware(['web'])->prefix('tech')->name('tech.')->group(function () {
     Route::patch('/technicians/{technician}/credentials', [TechnicianController::class, 'credentials'])->name('technicians.credentials');
     
     Route::delete('/technicians/{technician}', [TechnicianController::class, 'destroy'])->name('technicians.destroy');
+
+
+    Route::get('/report/{code}', [App\Http\Controllers\PublicReportController::class, 'show'])->name('report.show');
+Route::post('/report/{code}', [App\Http\Controllers\PublicReportController::class, 'store'])->name('report.store');
+
+
+// Asset registry / lifecycle
+Route::get('/assets/{asset:code}/details', [AssetDetailController::class, 'show'])->name('assets.details');
+Route::patch('/assets/{asset:code}/details', [AssetDetailController::class, 'update'])->name('assets.details.update');
+Route::post('/assets/{asset:code}/status', [AssetDetailController::class, 'status'])->name('assets.status');
+
+// Vendors
+Route::get('/vendors', [VendorController::class, 'index'])->name('vendors.index');
+Route::post('/vendors', [VendorController::class, 'store'])->name('vendors.store');
+Route::get('/vendors/{vendor}', [VendorController::class, 'show'])->name('vendors.show');
+Route::patch('/vendors/{vendor}', [VendorController::class, 'update'])->name('vendors.update');
+Route::delete('/vendors/{vendor}', [VendorController::class, 'destroy'])->name('vendors.destroy');
+
+// Budget, Downtime, Depreciation
+Route::get('/budget', [BudgetController::class, 'index'])->name('budget.index');
+Route::post('/budget', [BudgetController::class, 'save'])->name('budget.save');
+Route::get('/downtime', [DowntimeController::class, 'index'])->name('downtime.index');
+Route::get('/depreciation', [DepreciationController::class, 'index'])->name('depreciation.index');
 });
