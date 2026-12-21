@@ -33,7 +33,8 @@
     .btn-login { width: 100%; padding: 14px; background: #2563eb; color: #fff; border: none; border-radius: 10px; font-size: 16px; font-weight: 600; cursor: pointer; transition: 0.3s; margin-top: 10px; }
     .btn-login:hover { background: #1d4ed8; }
     .error-msg { background: #fef2f2; color: #dc2626; padding: 10px; border-radius: 8px; font-size: 14px; margin-bottom: 20px; text-align: center; border: 1px solid #fecaca; }
-
+.back-home { display: inline-block; margin-bottom: 18px; font-size: 14px; color: #64748b; text-decoration: none; font-weight: 500; }
+.back-home:hover { color: #2563eb; }
     @media (max-width: 768px) { .login-banner { display: none; } .login-container { height: auto; } .login-form-box { padding: 30px; } }
 </style>
 </head>
@@ -46,6 +47,7 @@
     </div>
 
     <div class="login-form-box">
+        <a href="{{ route('landing') }}" class="back-home">← Back to Home</a>
         <h2>Welcome Back</h2>
         <p class="subtitle" id="roleHint">Please sign in to your account</p>
 

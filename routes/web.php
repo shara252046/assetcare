@@ -22,6 +22,11 @@ use Illuminate\Support\Facades\Route;
 // 1. PUBLIC ROUTES (Login chara access kora jabe)
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
 
+
+// ---------- LANDING ----------
+Route::view('/', 'landing')->name('landing');
+
+
 //login page secton;.........
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
@@ -51,7 +56,7 @@ Route::middleware(['web'])->prefix('tech')->name('tech.')->group(function () {
     Route::middleware('auth')->group(function () {
     
     // Dashboard & Assets
-    Route::get('/', [AssetController::class, 'index'])->name('admin.home');
+    Route::get('/admin', [AssetController::class, 'index'])->name('admin.home');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     //add new asset, asset and tecket section;.......
