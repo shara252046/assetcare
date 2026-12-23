@@ -15,21 +15,16 @@ class AssetController extends Controller
 
 
 //Warning Alert Logic,  asset and ticket secton;.......
-    public function index()
+        public function index()
     {
-        $expiring = Asset::whereBetween('warranty_end', [  //expiring, view te pathai
+        $expiring = Asset::whereBetween('warranty_end', [
             today()->toDateString(),
             today()->addDays(30)->toDateString(),
         ])->count();
-        //data fatch for Warning Alert Logic and Recent Tickets
+
         return view('admin', [
-
-
-        //data fatching for qr code
             'assets' => Asset::orderBy('code')->get(),
-
-
-            'tickets' => Ticket::with('asset')->latest()->get(),
+            'tickets' => Ticket::with(['asset', 'technician'])->workOrder()->get(),
             'expiring' => $expiring,
         ]);
     }

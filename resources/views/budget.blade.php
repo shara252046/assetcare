@@ -1,9 +1,6 @@
 @extends('layouts.admin')
 @section('title', 'Budget')
 @section('content')
-@php
-    $barClass = fn ($p) => $p >= 100 ? 'r' : ($p >= 80 ? 'y' : 'g');
-@endphp
 
 <div class="header-title">
     <div>
@@ -51,14 +48,17 @@
     @if ($s['isCurrentYear'])
         <div class="panel">
             <div class="panel-title">📅 This Month ({{ now()->format('F') }})</div>
-
             @if ($s['monthly'] > 0)
-                @php($p = $s['percentMonth'])
+                @php
+                    $p = (int) $s['percentMonth'];
+                    $cls = $p >= 100 ? 'r' : ($p >= 80 ? 'y' : 'g');
+                    $widthP = min(100, $p);
+                @endphp
                 <div style="display:flex;justify-content:space-between;margin:16px 0 8px;font-size:14px">
                     <span>Spent <b>৳ {{ number_format($s['spentMonth'], 0) }}</b></span>
                     <span>{{ $p }}% used</span>
                 </div>
-                <div class="bar"><i class="{{ $barClass($p) }}" @style(['width: ' . min(100, $p) . '%'])></i></div>
+                <div class="bar"><i class="{{ $cls }}" style="width:$widthP%"></i></div>
                 <p style="margin-top:14px;font-size:22px;font-weight:700">
                     ৳ {{ number_format($s['remainingMonth'], 0) }} <span class="muted">remaining</span>
                 </p>
@@ -74,28 +74,22 @@
     <div class="table-responsive" style="margin-top:12px">
         <table>
             <thead>
-                <tr>
-                    <th>Month</th>
-                    <th>Spent</th>
-                    <th>Budget</th>
-                    <th>Remaining</th>
-                    <th style="width:25%">Usage</th>
-                </tr>
+                <tr><th>Month</th><th>Spent</th><th>Budget</th><th>Remaining</th><th style="width:25%">Usage</th></tr>
             </thead>
             <tbody>
                 @for ($m = 1; $m <= 12; $m++)
                     @php
                         $spent = $s['months'][$m];
                         $pp = $s['monthly'] > 0 ? (int) round($spent / $s['monthly'] * 100) : 0;
+                        $cls2 = $pp >= 100 ? 'r' : ($pp >= 80 ? 'y' : 'g');
+                        $widthPP = min(100, $pp);
                     @endphp
                     <tr>
                         <td>{{ \Illuminate\Support\Carbon::create($s['year'], $m, 1)->format('F') }}</td>
                         <td>৳ {{ number_format($spent, 0) }}</td>
                         <td>৳ {{ number_format($s['monthly'], 0) }}</td>
                         <td>{{ $s['monthly'] > 0 ? '৳ ' . number_format($s['monthly'] - $spent, 0) : '—' }}</td>
-                        <td>
-                            <div class="bar"><i class="{{ $barClass($pp) }}" @style(['width: ' . min(100, $pp) . '%'])></i></div>
-                        </td>
+                        <td><div class="bar"><i class="{{ $cls2 }}" style="width:$widthPP%"></i></div></td>
                     </tr>
                 @endfor
             </tbody>
@@ -110,17 +104,19 @@
             <table>
                 <thead><tr><th>Asset</th><th>Total Cost</th></tr></thead>
                 <tbody>
-                    @forelse ($s['byAsset'] as $row)
-                        <tr>
-                            <td>
-                                <a class="lnk" href="{{ route('assets.details', $row['asset']->code) }}">{{ $row['asset']->name }}</a>
-                                <span class="muted">({{ $row['asset']->code }})</span>
-                            </td>
-                            <td><b>৳ {{ number_format($row['total'], 0) }}</b></td>
-                        </tr>
-                    @empty
+                    @if ($s['byAsset']->isEmpty())
                         <tr><td colspan="2" class="empty">No expenses recorded</td></tr>
-                    @endforelse
+                    @else
+                        @foreach ($s['byAsset'] as $row)
+                            <tr>
+                                <td>
+                                    <a class="lnk" href="{{ route('assets.details', $row['asset']->code) }}">{{ $row['asset']->name }}</a>
+                                    <span class="muted">({{ $row['asset']->code }})</span>
+                                </td>
+                                <td><b>৳ {{ number_format($row['total'], 0) }}</b></td>
+                            </tr>
+                        @endforeach
+                    @endif
                 </tbody>
             </table>
         </div>
@@ -132,14 +128,13 @@
             <table>
                 <thead><tr><th>Category</th><th>Total Cost</th></tr></thead>
                 <tbody>
-                    @forelse ($s['byCategory'] as $cat => $total)
-                        <tr>
-                            <td>{{ $cat }}</td>
-                            <td><b>৳ {{ number_format($total, 0) }}</b></td>
-                        </tr>
-                    @empty
+                    @if ($s['byCategory']->isEmpty())
                         <tr><td colspan="2" class="empty">No expenses recorded</td></tr>
-                    @endforelse
+                    @else
+                        @foreach ($s['byCategory'] as $cat => $total)
+                            <tr><td>{{ $cat }}</td><td><b>৳ {{ number_format($total, 0) }}</b></td></tr>
+                        @endforeach
+                    @endif
                 </tbody>
             </table>
         </div>

@@ -9,7 +9,6 @@ use Illuminate\Support\Facades\Storage;
 
 class TechPortalController extends Controller
 {
-    // Session থেকে Login করা Technician; না থাকলে (বা Admin মুছে ফেললে) null
     private function tech(Request $request): ?Technician
     {
         $id = $request->session()->get('technician_id');
@@ -17,7 +16,6 @@ class TechPortalController extends Controller
         return $id ? Technician::find($id) : null;
     }
 
-    // নিজের Ticket-এর তালিকা
     public function index(Request $request)
     {
         $tech = $this->tech($request);
@@ -25,16 +23,49 @@ class TechPortalController extends Controller
             return redirect()->route('tech.login');
         }
 
-        $tickets = Ticket::with('asset')
-            ->where('technician_id', $tech->id)
-            ->orderByRaw("CASE WHEN status = 'Resolved' THEN 1 ELSE 0 END")
-            ->latest()
-            ->get();
+        $q = mb_substr(trim((string) preg_replace('/[%_\\\\]/', '', (string) $request->query('q'))), 0, 60);
+        $status = $request->query('status');
+        $status = in_array($status, ['Open', 'In Progress', 'Resolved'], true) ? $status : null;
 
-        return view('tech-tickets', ['tech' => $tech, 'tickets' => $tickets]);
+        // Shudhu nijer ticket
+        $query = Ticket::with('asset')->where('technician_id', $tech->id);
+
+        if ($q !== '') {
+            $like = '%' . $q . '%';
+            $query->where(function ($w) use ($like) {
+                $w->where('ticket_no', 'like', $like)
+                    ->orWhere('issue', 'like', $like)
+                    ->orWhereHas('asset', function ($a) use ($like) {
+                        $a->where('name', 'like', $like)
+                            ->orWhere('code', 'like', $like)
+                            ->orWhere('location', 'like', $like)
+                            ->orWhere('brand', 'like', $like)
+                            ->orWhere('serial_number', 'like', $like);
+                    });
+            });
+        }
+
+        if ($status) {
+            $query->where('status', $status);
+        }
+
+                $tickets = $query->workOrder()->get();
+
+        // Stat card gulo filter er upor depend kore na
+        $counts = Ticket::where('technician_id', $tech->id)
+            ->selectRaw('status, count(*) as n')
+            ->groupBy('status')
+            ->pluck('n', 'status');
+
+        return view('tech-tickets', [
+            'tech' => $tech,
+            'tickets' => $tickets,
+            'counts' => $counts,
+            'q' => $q,
+            'status' => $status,
+        ]);
     }
 
-    // একটি Ticket-এর পেজ (শুধু নিজের Ticket)
     public function show(Request $request, Ticket $ticket)
     {
         $tech = $this->tech($request);
@@ -47,7 +78,6 @@ class TechPortalController extends Controller
         return view('tech-ticket', ['tech' => $tech, 'ticket' => $ticket->load(['asset', 'checklist'])]);
     }
 
-    // Status, Note ও Cost আপডেট
     public function update(Request $request, Ticket $ticket)
     {
         $tech = $this->tech($request);
@@ -91,16 +121,6 @@ class TechPortalController extends Controller
         }
 
         $ticket->completeUpdate($data);
-
-        // Maintenance Ticket শেষ হলে Asset-এর পরের Due Date নিজে আপডেট হয়
-        // NOTE: ei logic ekhon Ticket::completeUpdate() er bhitore already hoye jay,
-        // tai ekhane abar call korle completeService() duibar cholbe. Tai comment kore deya holo.
-        // if ($becameResolved
-        //     && $ticket->source === 'Maintenance'
-        //     && $ticket->asset
-        //     && method_exists($ticket->asset, 'completeService')) {
-        //     $ticket->asset->completeService();
-        // }
 
         return back()->with('ok', 'Ticket আপডেট হয়েছে।');
     }

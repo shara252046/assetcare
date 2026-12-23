@@ -9,10 +9,14 @@ use App\Services\MaintenanceService;
 
 class MaintenanceController extends Controller
 {
-    public function index()
+        public function index()
     {
         return view('maintenance', [
-            'assets' => Asset::orderBy('code')->get(),
+            // Overdue age, tarpor jar date kachhe, jar schedule nai se shobar shesh e
+            'assets' => Asset::orderByRaw('next_service_date IS NULL')
+                ->orderBy('next_service_date')
+                ->orderBy('code')
+                ->get(),
         ]);
     }
 

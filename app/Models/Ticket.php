@@ -54,6 +54,19 @@ public function technician(): BelongsTo // BelongsTo means ticket er ekjon techn
     }
 
 
+        // Urgent age: Open > In Progress > Resolved, tar moddhe Critical > High > Medium > Low,
+    // tar moddhe SLA due date jar age shesh hobe se age
+    public function scopeWorkOrder($query)
+    {
+        return $query
+            ->orderByRaw("CASE status WHEN 'Open' THEN 0 WHEN 'In Progress' THEN 1 ELSE 2 END")
+            ->orderByRaw("CASE priority WHEN 'Critical' THEN 0 WHEN 'High' THEN 1 WHEN 'Medium' THEN 2 ELSE 3 END")
+            ->orderByRaw('due_at IS NULL')
+            ->orderBy('due_at')
+            ->orderByDesc('id');
+    }
+
+
     // ---------- Creation ----------
     public static function slaHours(string $priority): int
     {
