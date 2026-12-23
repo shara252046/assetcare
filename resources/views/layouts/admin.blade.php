@@ -13,6 +13,8 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
 body{background:var(--bg-color);color:var(--text-main);min-height:100vh;transition:background-color .3s,color .3s;background-image:radial-gradient(circle at 15% 50%,rgba(59,130,246,.05),transparent 25%),radial-gradient(circle at 85% 30%,rgba(168,85,247,.05),transparent 25%)}
 a{text-decoration:none;color:inherit}
+
+/* ---------- Navbar ---------- */
 .navbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 32px;background:var(--nav-bg);backdrop-filter:blur(12px);border-bottom:1px solid var(--card-border);position:sticky;top:0;z-index:100}
 .nav-brand{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:700}
 .logo-box{background:linear-gradient(135deg,#3b82f6,#8b5cf6);padding:8px 10px;border-radius:10px;font-size:18px;color:#fff;box-shadow:0 0 15px var(--blue-glow)}
@@ -20,7 +22,9 @@ a{text-decoration:none;color:inherit}
 .nav-links a{padding:7px 13px;border-radius:30px;font-size:13px;color:var(--text-muted);border:1px solid transparent}
 .nav-links a:hover{color:var(--text-main);background:var(--table-hover);border-color:var(--card-border)}
 .nav-links a.active{background:rgba(59,130,246,.15);color:#3b82f6;border-color:rgba(59,130,246,.3)}
-.theme-btn{background:var(--card-bg);border:1px solid var(--card-border);color:var(--text-main);padding:7px 12px;border-radius:10px;cursor:pointer;font-size:15px;margin-left:8px}
+.nav-tools{display:flex;align-items:center;gap:6px;margin-left:6px}
+.theme-btn{background:var(--card-bg);border:1px solid var(--card-border);color:var(--text-main);padding:7px 12px;border-radius:10px;cursor:pointer;font-size:15px}
+.menu-btn{display:none;background:var(--card-bg);border:1px solid var(--card-border);color:var(--text-main);width:42px;height:42px;border-radius:10px;font-size:20px;line-height:1;cursor:pointer;align-items:center;justify-content:center}
 
 /* ---------- Search ---------- */
 .nav-search{position:relative;flex:0 1 270px}
@@ -37,6 +41,7 @@ a{text-decoration:none;color:inherit}
 .sb-all{display:block;text-align:center;padding:12px;font-size:13px;color:#3b82f6;font-weight:600;border-top:1px solid var(--card-border)}
 .kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--text-muted);border:1px solid var(--card-border);border-radius:6px;padding:0 6px;pointer-events:none}
 
+/* ---------- Layout ---------- */
 .container{max-width:1300px;margin:32px auto;padding:0 20px}
 .header-title{margin-bottom:24px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px}
 .header-title h1{font-size:26px;font-weight:600;margin-bottom:4px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -55,7 +60,7 @@ a.stat-card:hover{transform:translateY(-4px);border-color:rgba(59,130,246,.4)}
 .stat-title{font-size:13px;color:var(--text-muted);font-weight:500;margin-bottom:8px}
 .stat-value{font-size:28px;font-weight:700}
 .stat-sub{font-size:12px;color:var(--text-muted);margin-top:4px}
-.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:22px;margin-bottom:24px;align-items:start}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:22px;margin-bottom:24px;align-items:start}
 .panel{background:var(--card-bg);border:1px solid var(--card-border);border-radius:20px;padding:24px;margin-bottom:24px}
 .grid-2 .panel{margin-bottom:0}
 .panel-title{font-size:17px;font-weight:600;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
@@ -66,6 +71,9 @@ a.stat-card:hover{transform:translateY(-4px);border-color:rgba(59,130,246,.4)}
 .table-responsive{overflow-x:auto}
 table{width:100%;border-collapse:collapse;text-align:left}
 th{font-size:12px;text-transform:uppercase;color:var(--text-muted);font-weight:600;padding:12px 14px;border-bottom:1px solid var(--card-border);white-space:nowrap}
+th.sortable{cursor:pointer;user-select:none}
+th.sortable:hover{color:var(--text-main)}
+th .arr{font-size:10px;margin-left:5px;color:#3b82f6}
 td{padding:13px 14px;font-size:14px;border-bottom:1px solid var(--card-border);vertical-align:middle}
 tr:last-child td{border-bottom:none}
 tbody tr:hover td{background:var(--table-hover)}
@@ -108,11 +116,61 @@ input[type=checkbox]{width:auto}
 .photos img{width:100%;max-height:240px;object-fit:cover;border-radius:12px;border:1px solid var(--card-border)}
 .photos figcaption{font-size:12px;color:var(--text-muted);margin-bottom:6px}
 .lnk{color:#3b82f6;font-weight:500}.lnk:hover{text-decoration:underline}
-th.sortable{cursor:pointer;user-select:none}
-th.sortable:hover{color:var(--text-main)}
-th .arr{font-size:10px;margin-left:5px;color:#3b82f6}
-@media(max-width:900px){.nav-search{flex:1 1 100%;order:3}}
-@media(max-width:768px){.navbar{padding:12px}.grid-2{grid-template-columns:1fr}}
+
+/* ---------- Tablet / Phone ---------- */
+@media(max-width:1100px){
+    .navbar{padding:12px 16px;gap:10px}
+    .nav-brand{order:1;font-size:19px}
+    .logo-box{padding:6px 8px;font-size:16px}
+    .menu-btn{display:inline-flex;order:2;margin-left:auto}
+    .nav-search{order:3;flex:1 1 100%}
+    .nav-links{order:4;flex:1 1 100%;display:none;flex-direction:column;align-items:stretch;gap:4px;padding:6px 0 4px}
+    .nav-links.open{display:flex}
+    .nav-links a{padding:12px 14px;border-radius:12px;font-size:15px}
+    .nav-tools{margin:8px 0 0;padding-top:12px;border-top:1px solid var(--card-border)}
+}
+@media(max-width:768px){
+    .container{margin:18px auto;padding:0 14px}
+    .panel{padding:18px;border-radius:16px}
+    .header-title h1{font-size:22px}
+    .stats-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+    .stat-card{padding:16px}
+    .stat-value{font-size:23px}
+    .grid-2{grid-template-columns:1fr}
+    .fg{min-width:100%}
+    .kv{grid-template-columns:100px 1fr}
+    .btn{padding:10px 16px}
+    th,td{padding:10px 10px}
+}
+
+
+/* ---------- Profile menu ---------- */
+.user-menu{position:relative}
+.user-btn{display:flex;align-items:center;gap:8px;background:var(--card-bg);border:1px solid var(--card-border);color:var(--text-main);padding:4px 12px 4px 4px;border-radius:30px;cursor:pointer;font-size:13px;font-weight:500}
+.user-btn:hover{border-color:rgba(59,130,246,.5)}
+.avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;flex-shrink:0}
+.user-pop{display:none;position:absolute;right:0;top:calc(100% + 10px);width:300px;background:var(--bg-color);border:1px solid var(--card-border);border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.28);z-index:200;overflow:hidden}
+.user-pop.open{display:block}
+.up-head{display:flex;gap:12px;align-items:center;padding:18px;border-bottom:1px solid var(--card-border)}
+.up-head .avatar{width:46px;height:46px;font-size:17px}
+.up-head b{display:block;font-size:15px}
+.up-head small{color:var(--text-muted);font-size:12px;word-break:break-all}
+.up-body{padding:10px 18px}
+.up-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;font-size:13px}
+.up-row span:first-child{color:var(--text-muted)}
+.up-links{padding:6px 10px;border-top:1px solid var(--card-border)}
+.up-links a{display:block;padding:9px 8px;border-radius:8px;font-size:13px;color:var(--text-main)}
+.up-links a:hover{background:var(--table-hover)}
+.up-foot{padding:12px 18px;border-top:1px solid var(--card-border)}
+.up-foot .btn{width:100%}
+@media(max-width:1100px){
+    .nav-tools{flex-direction:column;align-items:stretch;gap:10px}
+    .user-btn{display:none}
+    .user-menu{width:100%}
+    .user-pop{display:block;position:static;width:100%;box-shadow:none;border-radius:14px}
+}
+
+
 </style>
 @stack('styles')
 </head>
@@ -130,8 +188,9 @@ th .arr{font-size:10px;margin-left:5px;color:#3b82f6}
         ['technicians.index', 'Technicians', 'technicians.*'],
     ];
 @endphp
+
 <nav class="navbar">
-    <div class="nav-brand"><span class="logo-box">⚡</span> AssetCare</div>
+    <a href="{{ route('dashboard') }}" class="nav-brand"><span class="logo-box">⚡</span> AssetCare</a>
 
     <div class="nav-search">
         <form method="GET" action="{{ route('search') }}" autocomplete="off">
@@ -142,15 +201,60 @@ th .arr{font-size:10px;margin-left:5px;color:#3b82f6}
         <div class="search-box" id="searchBox"></div>
     </div>
 
-    <div class="nav-links">
+    <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
+
+    <div class="nav-links" id="navLinks">
         @foreach ($nav as [$route, $label, $pattern])
             <a href="{{ route($route) }}" class="{{ request()->routeIs(...explode('|', $pattern)) ? 'active' : '' }}">{{ $label }}</a>
         @endforeach
-        <button id="theme-toggle" class="theme-btn" title="Toggle Theme" type="button">🌙</button>
-        <form method="POST" action="{{ route('logout') }}" style="margin:0 0 0 6px">
-            @csrf
-            <button type="submit" class="btn btn-danger btn-sm" style="border-radius:30px">Logout</button>
-        </form>
+
+                <div class="nav-tools">
+            <button id="theme-toggle" class="theme-btn" title="Toggle Theme" type="button">🌙</button>
+
+            @php
+                $u = auth()->user();
+                $initials = collect(preg_split('/\s+/', trim($u->name)))->take(2)
+                    ->map(fn ($w) => mb_strtoupper(mb_substr($w, 0, 1)))->implode('');
+            @endphp
+            <div class="user-menu" id="userMenu">
+                <button type="button" class="user-btn" id="userBtn" aria-expanded="false" aria-haspopup="true">
+                    <span class="avatar">{{ $initials }}</span>
+                    <span>{{ \Illuminate\Support\Str::limit($u->name, 14) }}</span>
+                    <span style="font-size:10px">▾</span>
+                </button>
+
+                <div class="user-pop" id="userPop">
+                    <div class="up-head">
+                        <span class="avatar">{{ $initials }}</span>
+                        <div>
+                            <b>{{ $u->name }}</b>
+                            <small>{{ $u->email }}</small>
+                        </div>
+                    </div>
+
+                    <div class="up-body">
+                        <div class="up-row"><span>Role</span><span class="badge bg-blue">{{ ucfirst($u->role ?? 'admin') }}</span></div>
+                        <div class="up-row"><span>Member since</span><b>{{ $u->created_at?->format('d M Y') ?? '—' }}</b></div>
+                        <div class="up-row"><span>Today</span><b>{{ now()->format('d M Y') }}</b></div>
+                    </div>
+
+                    <div class="up-links">
+                        @if (Route::has('import.index'))
+                            <a href="{{ route('import.index') }}">📥 Bulk import assets</a>
+                            <a href="{{ route('export.assets') }}">📤 Export assets (CSV)</a>
+                            <a href="{{ route('export.tickets') }}">📤 Export tickets (CSV)</a>
+                        @endif
+                    </div>
+
+                    <div class="up-foot">
+                        <form method="POST" action="{{ route('logout') }}" style="margin:0">
+                            @csrf
+                            <button type="submit" class="btn btn-danger btn-sm">Logout</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </nav>
 
@@ -162,6 +266,7 @@ th .arr{font-size:10px;margin-left:5px;color:#3b82f6}
 </div>
 
 <script>
+// ---------- Theme toggle ----------
 (function(){
     var btn=document.getElementById('theme-toggle'),root=document.documentElement;
     function paint(){btn.textContent=root.getAttribute('data-theme')==='dark'?'☀️':'🌙';}
@@ -172,6 +277,20 @@ th .arr{font-size:10px;margin-left:5px;color:#3b82f6}
         paint();
     });
     paint();
+})();
+
+// ---------- Mobile menu ----------
+(function(){
+    var btn=document.getElementById('menuBtn'),links=document.getElementById('navLinks');
+    if(!btn||!links){return;}
+    function setOpen(open){
+        links.classList.toggle('open',open);
+        btn.setAttribute('aria-expanded',open?'true':'false');
+        btn.textContent=open?'✕':'☰';
+    }
+    btn.addEventListener('click',function(){setOpen(!links.classList.contains('open'));});
+    links.addEventListener('click',function(e){if(e.target.closest('a')){setOpen(false);}});
+    window.addEventListener('resize',function(){if(window.innerWidth>1100){setOpen(false);}});
 })();
 
 // ---------- Live search dropdown ----------
@@ -220,13 +339,10 @@ th .arr{font-size:10px;margin-left:5px;color:#3b82f6}
         if(e.key==='/'&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)){e.preventDefault();input.focus();}
     });
 })();
-</script>
 
-<script>
 // ---------- Click-to-sort for every table ----------
 (function(){
     var MON={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
-    // Workflow order: sort alphabetically na kore ei order e sajabe
     var ORDER={
         'open':0,'in progress':1,'resolved':2,
         'critical':0,'high':1,'medium':2,'low':3,
@@ -274,7 +390,7 @@ th .arr{font-size:10px;margin-left:5px;color:#3b82f6}
                 var keyed=rows.map(function(r,i){return {r:r,i:i,v:parse(cellValue(r.cells[idx]))};});
                 keyed.sort(function(x,y){
                     if(x.v.e&&y.v.e){return x.i-y.i;}
-                    if(x.v.e){return 1;}      // faka ghor shobshomoy shesh e
+                    if(x.v.e){return 1;}
                     if(y.v.e){return -1;}
                     return (cmp(x.v,y.v)*dir)||(x.i-y.i);
                 });
@@ -285,6 +401,18 @@ th .arr{font-size:10px;margin-left:5px;color:#3b82f6}
             });
         });
     });
+})();
+</script>
+
+<script>
+// ---------- Profile menu ----------
+(function(){
+    var btn=document.getElementById('userBtn'),pop=document.getElementById('userPop');
+    if(!btn||!pop){return;}
+    function setOpen(o){pop.classList.toggle('open',o);btn.setAttribute('aria-expanded',o?'true':'false');}
+    btn.addEventListener('click',function(e){e.stopPropagation();setOpen(!pop.classList.contains('open'));});
+    document.addEventListener('click',function(e){if(!e.target.closest('#userMenu')){setOpen(false);}});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){setOpen(false);}});
 })();
 </script>
 

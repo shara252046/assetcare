@@ -27,7 +27,14 @@
 @endif
 
 <div class="panel no-print">
-    <div class="panel-title">➕ Add New Asset</div>
+    <div class="panel-title">
+        <span>➕ Add New Asset</span>
+        <div class="row">
+            <a href="{{ route('import.index') }}" class="btn btn-outline btn-sm">📥 Bulk Import (CSV)</a>
+            <a href="{{ route('export.assets') }}" class="btn btn-outline btn-sm">📤 Export Assets</a>
+            <a href="{{ route('export.tickets') }}" class="btn btn-outline btn-sm">📤 Export Tickets</a>
+        </div>
+    </div>
     <form method="POST" action="{{ route('assets.store') }}" class="form-row" style="margin-top:14px">
         @csrf
         <div class="fg" style="flex:2"><label>Asset Name</label><input name="name" placeholder="e.g. Dell Laptop" maxlength="60" required value="{{ old('name') }}"></div>
@@ -71,7 +78,7 @@
                         <input type="date" name="warranty_end" value="{{ $a->warranty_end?->format('Y-m-d') }}">
                         <button class="btn btn-outline btn-sm">Save Changes</button>
                     </form>
-                    <form method="POST" action="{{ route('assets.destroy', $a->code) }}" onsubmit="return confirm('Delete {{ $a->code }}? All of its Tickets will also be deleted.')">
+                    <form method="POST" action="{{ route('assets.destroy', $a->code) }}" onsubmit="return confirm('Delete {{ $a->code }}? This cannot be undone.')">
                         @csrf @method('DELETE')
                         <button class="btn btn-danger btn-sm" style="width:100%">Delete</button>
                     </form>

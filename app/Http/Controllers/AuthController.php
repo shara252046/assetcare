@@ -19,26 +19,35 @@ class AuthController extends Controller
         $data = $request->validate([
             'email' => 'required|email',
             'password' => 'required|string',
-            'login_as' => 'required|in:admin,technician'
+            'login_as' => 'nullable|in:admin,technician',
         ]);
 
-        // 1. Technician Login Check
-        if ($data['login_as'] === 'technician') {
+        // /tech/login route theke ashle shobshomoy technician
+        $as = $request->routeIs('tech.login.attempt') ? 'technician' : ($data['login_as'] ?? 'admin');
+
+        if ($as === 'technician') {
             $tech = Technician::where('email', $data['email'])->first();
-            
+
             if ($tech && $tech->password && Hash::check($data['password'], $tech->password)) {
                 $request->session()->regenerate();
                 $request->session()->put('technician_id', $tech->id);
+
                 return redirect()->route('tech.tickets');
             }
-            
+
             return back()->withErrors(['email' => 'Technician Email or Password is not correct.'])->onlyInput('email');
         }
 
-        // 2. Admin Login Check
-        $credentials = $request->only('email', 'password');
+        // Admin: role 'admin' na hole login hobe na
+        $credentials = [
+            'email' => $data['email'],
+            'password' => $data['password'],
+            'role' => 'admin',
+        ];
+
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
+
             return redirect()->intended(route('dashboard'));
         }
 
@@ -50,6 +59,7 @@ class AuthController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-       return redirect()->route('landing');
+
+        return redirect()->route('landing');
     }
 }

@@ -94,11 +94,18 @@ class AssetController extends Controller
         return back()->with('ok', "Asset {$asset->code} has been updated.");
     }
 
-    public function destroy(Asset $asset)
+        public function destroy(Asset $asset)
     {
+        // Ticket history thakle delete na kore Retired/Disposed korte bolbo
+        if ($asset->tickets()->exists()) {
+            return back()->withErrors([
+                'delete' => "{$asset->code} has ticket history. Set its status to Retired or Disposed instead of deleting, so the history is kept.",
+            ]);
+        }
+
         $code = $asset->code;
-        $asset->delete(); 
- 
+        $asset->delete();
+
         return back()->with('ok', "Asset $code has been deleted");
     }
 }
